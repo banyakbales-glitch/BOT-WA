@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LSN BOT WA</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f0f0f;
+color:white;
+padding:20px;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+}
+
+.card{
+background:#151515;
+border:1px solid #00ff88;
+border-radius:15px;
+padding:20px;
+margin-bottom:15px;
+box-shadow:0 0 10px #00ff8840;
+}
+
+.logo{
+text-align:center;
+font-size:28px;
+font-weight:bold;
+color:#00ff88;
+}
+
+.online{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:8px;
+margin-top:10px;
+}
+
+.dot{
+width:12px;
+height:12px;
+background:#00ff00;
+border-radius:50%;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+50%{
+opacity:0.3;
+}
+}
+
+.stats{
+display:flex;
+justify-content:space-between;
+margin-top:15px;
+}
+
+.stat{
+text-align:center;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#00ff88;
+color:black;
+font-weight:bold;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+opacity:0.8;
+}
+
+.form{
+display:none;
+margin-top:15px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+background:#222;
+color:white;
+}
+
+.footer{
+text-align:center;
+margin-top:20px;
+color:#888;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="card">
+<div class="logo">🤖 LSN BOT WA</div>
+
+<div class="online">
+<div class="dot"></div>
+<span>ONLINE</span>
+</div>
+
+<div class="stats">
+<div class="stat">
+<h2>144</h2>
+<p>Pengikut</p>
+</div>
+
+<div class="stat">
+<h2>60</h2>
+<p>Pengguna</p>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>🎁 Premium Gratis</h3>
+<button onclick="showForm('Premium Gratis')">
+Klaim Sekarang
+</button>
+</div>
+
+<div class="card">
+<h3>🤖 Jadi Bot</h3>
+<button onclick="showForm('Jadi Bot')">
+Daftar Sekarang
+</button>
+</div>
+
+<div class="card form" id="formBox">
+<h3 id="judulForm">Form</h3>
+
+<input type="text" id="nomor" placeholder="Nomor WhatsApp">
+
+<input type="text" id="nama" placeholder="Nama">
+
+<input type="date" id="tanggal">
+
+<input type="time" id="jam">
+
+<select id="saluran">
+<option>Sudah Follow</option>
+<option>Belum Follow</option>
+</select>
+
+<button onclick="kirimData()">
+📩 Kirim Data
+</button>
+</div>
+
+<div class="footer">
+LSN BOT WA © 2026
+</div>
+
+</div>
+
+<script>
+let layanan = "";
+
+function showForm(menu){
+layanan = menu;
+document.getElementById("formBox").style.display = "block";
+document.getElementById("judulForm").innerHTML = menu;
+window.scrollTo({
+top: document.body.scrollHeight,
+behavior: "smooth"
+});
+}
+
+function kirimData(){
+
+let nomor = document.getElementById("nomor").value;
+let nama = document.getElementById("nama").value;
+let tanggal = document.getElementById("tanggal").value;
+let jam = document.getElementById("jam").value;
+let saluran = document.getElementById("saluran").value;
+
+if(!nomor || !nama || !tanggal || !jam){
+alert("Lengkapi semua data!");
+return;
+}
+
+let pesan =
+`📥 PENDAFTARAN BARU
+
+📱 Nomor : ${nomor}
+👤 Nama : ${nama}
+📅 Tanggal : ${tanggal}
+⏰ Jam : ${jam}
+📢 Saluran : ${saluran}
+
+📌 Layanan : ${layanan}`;
+
+window.open(
+`https://wa.me/6283174257580?text=${encodeURIComponent(pesan)}`,
+"_blank"
+);
+}
+</script>
+
+</body>
+</html>
